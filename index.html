@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋爱脑测试 | 测透你的恋爱模式</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 样式保持不变，与上面相同 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b9d;
+            --primary-light: #ffebf0;
+            --secondary-color: #4a90e2;
+            --text-color: #333;
+            --light-text: #666;
+            --background-color: #fff9fb;
+            --card-bg: #ffffff;
+            --border-radius: 16px;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 24px;
+            margin-bottom: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 107, 157, 0.1);
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .warning {
+            background-color: rgba(255, 235, 59, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            text-align: center;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(255,255,255,0.1), transparent);
+            border-radius: 12px;
+        }
+
+        .btn:hover {
+            background-color: #ff4d87;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 157, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #3a7bc8;
+            box-shadow: 0 6px 12px rgba(74, 144, 226, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+        }
+
+        .question-container {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background-color: #f0f0f0;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .option {
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .option-text {
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .option-value {
+            font-weight: 600;
+            margin-left: 10px;
+            color: var(--primary-color);
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .navigation .btn {
+            flex: 1;
+        }
+
+        .result-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .result-title {
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .result-score {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--light-text);
+            margin-bottom: 5px;
+        }
+
+        .result-level {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            height: 250px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .dimension-results {
+            margin: 25px 0;
+            width: 100%;
+        }
+
+        .dimension-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .dimension-item {
+            margin-bottom: 15px;
+        }
+
+        .dimension-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .dimension-score {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .dimension-bar {
+            height: 8px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .dimension-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .report-section {
+            margin: 25px 0;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .report-text {
+            background-color: #f9f9f9;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .report-text ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .report-text li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .buttons-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .buttons-row .btn {
+            margin: 0;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons-row .btn i {
+            margin-right: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--light-text);
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .page {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .question-text {
+                font-size: 17px;
+            }
+            
+            .option {
+                padding: 16px;
+            }
+            
+            .buttons-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-level {
+                font-size: 24px;
+            }
+            
+            .chart-container {
+                height: 220px;
+            }
+        }
+
+        /* 隐藏页面 */
+        .hidden {
+            display: none;
+        }
+
+        /* 动画效果 */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 1s infinite;
+        }
+        
+        /* 美化按钮 */
+        .btn-elegant {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8aad 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-elegant::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-elegant:hover::before {
+            left: 100%;
+        }
+        
+        .btn-elegant:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 107, 157, 0.3);
+        }
+        
+        .btn-elegant-secondary {
+            background: linear-gradient(135deg, #4a90e2 0%, #6ba8ff 100%);
+        }
+        
+        .btn-elegant-secondary:hover {
+            box-shadow: 0 8px 16px rgba(74, 144, 226, 0.3);
+        }
+        
+        .dimension-score-badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .result-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255, 107, 157, 0.3), transparent);
+            margin: 20px 0;
+        }
+        
+        .retest-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .retest-btn {
+            background: linear-gradient(135deg, #9d4eff 0%, #b57aff 100%);
+        }
+        
+        .retest-btn:hover {
+            box-shadow: 0 8px 16px rgba(157, 78, 255, 0.3);
+        }
+        
+        /* 柱状图样式 */
+        .bar-chart-container {
+            height: 220px;
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        /* 图片生成容器 */
+        #image-generator {
+            position: fixed;
+            top: -9999px;
+            left: -9999px;
+            width: 800px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #333;
+        }
+        
+        .image-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff6b9d;
+            padding-bottom: 20px;
+        }
+        
+        .image-logo {
+            color: #ff6b9d;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .image-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .image-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .image-date {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        .image-result-section {
+            margin: 25px 0;
+        }
+        
+        .image-result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .image-result-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .image-result-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .image-result-level {
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-result-score {
+            font-size: 24px;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .image-chart-container {
+            height: 300px;
+            width: 100%;
+            margin: 25px 0;
+        }
+        
+        .image-section {
+            margin: 30px 0;
+        }
+        
+        .image-section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .image-section-title i {
+            margin-right: 10px;
+            color: #ff6b9d;
+        }
+        
+        .image-content {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 12px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .image-content ul {
+            padding-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .image-content li {
+            margin-bottom: 10px;
+        }
+        
+        .image-highlight {
+            color: #ff6b9d;
+            font-weight: 600;
+        }
+        
+        .image-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .image-qrcode {
+            width: 120px;
+            height: 120px;
+            margin: 20px auto;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* 生成图片时的加载遮罩 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            color: white;
+            font-size: 18px;
+            display: none; /* 初始隐藏 */
+        }
+        
+        .loading-overlay.active {
+            display: flex; /* 激活时显示 */
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ff6b9d;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div class="page" id="home-page">
+            <div class="header">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h1>恋爱脑测试工具</h1>
+                <div class="subtitle">基于心理学理论，测透你的恋爱模式</div>
+            </div>
+            
+            <div class="warning">
+                <i class="fas fa-exclamation-circle"></i>
+                本测试为趣味心理测评工具，仅供个人成长参考，不构成专业心理诊断。若出现严重情绪问题，建议寻求专业帮助。
+            </div>
+            
+            <div class="test-intro">
+                <h3>测试介绍</h3>
+                <p>本测试基于心理学理论编制，通过30道题目评估您在恋爱关系中的表现，帮助您了解自己的恋爱模式。</p>
+                <p>测试分为5个维度，全面分析您在恋爱中的行为模式和思维特点，提供个性化的解读和改进建议。</p>
+            </div>
+            
+            <div class="test-instructions">
+                <h3>作答提示</h3>
+                <p>1. 请根据自身真实情况选择最符合的选项</p>
+                <p>2. 每题仅能选择1个选项</p>
+                <p>3. 答题过程可返回上一题修改</p>
+                <p>4. 完成所有题目后生成个性化报告</p>
+            </div>
+            
+            <button class="btn btn-elegant" id="start-test">
+                <i class="fas fa-play-circle"></i> 开始测试
+            </button>
+        </div>
+        
+        <!-- 测试页面 -->
+        <div class="page hidden" id="test-page">
+            <div class="question-container">
+                <div class="progress-bar">
+                    <div class="progress" id="test-progress"></div>
+                </div>
+                
+                <div class="question-number" id="question-number">第 1 题 / 共 30 题</div>
+                <div class="question-text" id="question-text"></div>
+                
+                <div class="options-container" id="options-container"></div>
+                
+                <div class="navigation">
+                    <button class="btn btn-outline" id="prev-btn" disabled>
+                        <i class="fas fa-arrow-left"></i> 上一题
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结果页面 -->
+        <div class="page hidden" id="result-page">
+            <div class="result-container" id="result-container">
+                <div class="result-header">
+                    <div class="result-emoji" id="result-emoji">✅</div>
+                    <div class="result-title">您的恋爱脑测试结果</div>
+                    <div class="result-level" id="result-level">独立清醒型</div>
+                    <div class="result-score" id="result-score">0/100</div>
+                </div>
+                
+                <div class="result-divider"></div>
+                
+                <div class="bar-chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+                
+                <div class="report-section">
+                    <div class="section-title">
+                        <i class="fas fa-clipboard-list"></i> 详细报告
+                    </div>
+                    <div class="report-text" id="detailed-report"></div>
+                </div>
+                
+                <div class="report-section">
+                    <div class="section-title">
+                        <i class="fas fa-lightbulb"></i> 个性化建议
+                    </div>
+                    <div class="report-text" id="personal-advice"></div>
+                </div>
+                
+                <div class="buttons-row">
+                    <button class="btn btn-elegant" id="save-result">
+                        <i class="fas fa-camera"></i> 保存结果
+                    </button>
+                    <button class="btn btn-elegant btn-elegant-secondary" id="more-tests">
+                        <i class="fas fa-vial"></i> 更多测试
+                    </button>
+                </div>
+                
+                <div class="retest-container">
+                    <button class="btn btn-elegant retest-btn" id="retest-btn">
+                        <i class="fas fa-redo"></i> 重新测试
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 图片生成容器 -->
+    <div id="image-generator"></div>
+    
+    <!-- 加载遮罩 -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <div>正在生成图片，请稍候...</div>
+    </div>
+
+    <script>
+        // 测试题目数据
+        const testQuestions = [
+            // 自我边界弱化维度（1-6题）
+            { id: 1, dimension: "自我边界弱化", text: "为了和伴侣有共同话题，你会主动补TA追的综艺/动漫，哪怕完全不感兴趣？" },
+            { id: 2, dimension: "自我边界弱化", text: "伴侣不喜欢你的某件穿搭/某个爱好，你会直接放弃这件物品/这项爱好吗？" },
+            { id: 3, dimension: "自我边界弱化", text: "吵架时明明是TA的错，只要TA服软，你会立刻原谅并主动道歉吗？" },
+            { id: 4, dimension: "自我边界弱化", text: "你会因为伴侣的要求，删掉朋友圈里和异性朋友的合照吗？" },
+            { id: 5, dimension: "自我边界弱化", text: "伴侣借用你的贵重物品（如手机、耳机），哪怕你需要用，也会优先给TA吗？" },
+            { id: 6, dimension: "自我边界弱化", text: "你会为了迎合伴侣的消费观，刻意降低/拔高自己的消费水平吗？" },
+            
+            // 恋爱优先级拔高维度（7-12题）
+            { id: 7, dimension: "恋爱优先级拔高", text: "伴侣临时约你，你会推掉已经约好的闺蜜局/兄弟局吗？" },
+            { id: 8, dimension: "恋爱优先级拔高", text: "为了陪伴侣打游戏/追剧，你会熬夜牺牲第二天的工作/学习时间吗？" },
+            { id: 9, dimension: "恋爱优先级拔高", text: "你会因为恋爱，放弃原本计划好的考证/健身/旅行吗？" },
+            { id: 10, dimension: "恋爱优先级拔高", text: "节假日安排时，你会把伴侣的需求放在第一位，完全忽略自己的想法吗？" },
+            { id: 11, dimension: "恋爱优先级拔高", text: "工作群里的紧急消息，你会因为和伴侣聊天而延迟回复吗？" },
+            { id: 12, dimension: "恋爱优先级拔高", text: "你会为了陪伴侣过纪念日，请假扣工资也在所不惜吗？" },
+            
+            // 情绪依附性维度（13-18题）
+            { id: 13, dimension: "情绪依附性", text: "伴侣没秒回消息时，你会反复点开聊天框，甚至胡思乱想TA是不是不爱你了？" },
+            { id: 14, dimension: "情绪依附性", text: "只要和伴侣吵架，你会吃不下饭、睡不着觉，直到和好为止吗？" },
+            { id: 15, dimension: "情绪依附性", text: "伴侣夸你一句，你会开心一整天；伴侣怼你一句，你会emo到深夜吗？" },
+            { id: 16, dimension: "情绪依附性", text: "你会把伴侣的情绪当成自己的'晴雨表'，TA难过你就跟着难过吗？" },
+            { id: 17, dimension: "情绪依附性", text: "独处时，你会频繁翻看伴侣的朋友圈/抖音，生怕错过TA的动态吗？" },
+            { id: 18, dimension: "情绪依附性", text: "伴侣出差/异地时，你会因为想念而无心做任何事吗？" },
+            
+            // 理想化认知偏差维度（19-24题）
+            { id: 19, dimension: "理想化认知偏差", text: "你觉得伴侣的缺点都是'可爱的小毛病'，别人指出TA的问题你会反驳吗？" },
+            { id: 20, dimension: "理想化认知偏差", text: "哪怕伴侣犯了原则性错误（如撒谎、迟到），你也会找借口为TA开脱吗？" },
+            { id: 21, dimension: "理想化认知偏差", text: "你会把伴侣的照片设为手机壁纸、聊天背景，甚至锁屏密码吗？" },
+            { id: 22, dimension: "理想化认知偏差", text: "你会觉得'TA就是我的灵魂伴侣'，这辈子再也遇不到更好的人了吗？" },
+            { id: 23, dimension: "理想化认知偏差", text: "看到伴侣和异性说话，你会吃醋，但觉得'TA只是人缘好，不是我的问题'吗？" },
+            { id: 24, dimension: "理想化认知偏差", text: "你会主动向朋友、家人疯狂安利伴侣，逢人就夸TA的好吗？" },
+            
+            // 未来规划依附维度（25-30题）
+            { id: 25, dimension: "未来规划依附", text: "选择工作城市时，你会优先考虑伴侣的工作地点，而不是自己的职业发展吗？" },
+            { id: 26, dimension: "未来规划依附", text: "你会把'和TA结婚'作为人生的首要目标，甚至超过事业和自我成长吗？" },
+            { id: 27, dimension: "未来规划依附", text: "你会幻想和伴侣的未来（如买房、养宠物），但从未想过'如果分手了怎么办'吗？" },
+            { id: 28, dimension: "未来规划依附", text: "你会因为伴侣不喜欢孩子/丁克，而放弃自己'想要孩子'的想法吗？" },
+            { id: 29, dimension: "未来规划依附", text: "你会主动攒钱，只为了给伴侣买礼物，却舍不得给自己买喜欢的东西吗？" },
+            { id: 30, dimension: "未来规划依附", text: "你觉得'只要和TA在一起，就算吃苦也是幸福的'，哪怕TA没有上进心？" }
+        ];
+
+        // 答题选项
+        const answerOptions = [
+            { text: "完全不符合", value: 1 },
+            { text: "不太符合", value: 2 },
+            { text: "比较符合", value: 3 },
+            { text: "完全符合", value: 4 }
+        ];
+
+        // 维度信息
+        const dimensions = {
+            "自我边界弱化": { max: 24 },
+            "恋爱优先级拔高": { max: 24 },
+            "情绪依附性": { max: 24 },
+            "理想化认知偏差": { max: 24 },
+            "未来规划依附": { max: 24 }
+        };
+
+        // 等级划分标准
+        const levelRanges = [
+            { min: 0, max: 25, level: "独立清醒型", emoji: "✅", color: "#4CAF50" },
+            { min: 26, max: 50, level: "心动克制型", emoji: "💓", color: "#2196F3" },
+            { min: 51, max: 75, level: "情绪黏附型", emoji: "🥺", color: "#FF9800" },
+            { min: 76, max: 100, level: "为爱冲锋型", emoji: "🚀", color: "#F44336" }
+        ];
+
+        // 测试状态
+        let currentQuestion = 0;
+        let userAnswers = new Array(testQuestions.length).fill(0);
+        let barChart = null;
+        let currentUserLevel = null;
+        let currentDimensionPercentages = null;
+        let currentDimensionScores = null;
+        let currentConvertedScore = null;
+
+        // DOM元素
+        const homePage = document.getElementById('home-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const startTestBtn = document.getElementById('start-test');
+        const prevBtn = document.getElementById('prev-btn');
+        const questionNumber = document.getElementById('question-number');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const testProgress = document.getElementById('test-progress');
+        const resultContainer = document.getElementById('result-container');
+        const resultEmoji = document.getElementById('result-emoji');
+        const resultScore = document.getElementById('result-score');
+        const resultLevel = document.getElementById('result-level');
+        const detailedReport = document.getElementById('detailed-report');
+        const personalAdvice = document.getElementById('personal-advice');
+        const saveResultBtn = document.getElementById('save-result');
+        const moreTestsBtn = document.getElementById('more-tests');
+        const retestBtn = document.getElementById('retest-btn');
+        const imageGenerator = document.getElementById('image-generator');
+        const loadingOverlay = document.getElementById('loading-overlay');
+
+        // 开始测试
+        startTestBtn.addEventListener('click', function() {
+            homePage.classList.add('hidden');
+            testPage.classList.remove('hidden');
+            showQuestion(currentQuestion);
+        });
+
+        // 显示问题
+        function showQuestion(index) {
+            const question = testQuestions[index];
+            questionNumber.textContent = `第 ${index + 1} 题 / 共 ${testQuestions.length} 题`;
+            questionText.textContent = question.text;
+            
+            // 更新进度条
+            const progress = ((index + 1) / testQuestions.length) * 100;
+            testProgress.style.width = `${progress}%`;
+            
+            // 清除选项
+            optionsContainer.innerHTML = '';
+            
+            // 添加选项
+            answerOptions.forEach((option, optionIndex) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                if (userAnswers[index] === option.value) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="option-text">${option.text}</div>
+                    <div class="option-value">${option.value}分</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectOption(index, option.value));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 更新按钮状态
+            prevBtn.disabled = index === 0;
+        }
+
+        // 选择选项
+        function selectOption(questionIndex, value) {
+            userAnswers[questionIndex] = value;
+            
+            // 更新UI
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, index) => {
+                option.classList.remove('selected');
+                const optionValue = answerOptions[index].value;
+                if (optionValue === value) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            // 如果不是最后一题，自动跳转到下一题
+            if (questionIndex < testQuestions.length - 1) {
+                setTimeout(() => {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                }, 300);
+            } else {
+                // 如果是最后一题，显示结果
+                setTimeout(() => {
+                    showResults();
+                }, 500);
+            }
+        }
+
+        // 上一题
+        prevBtn.addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        });
+
+        // 显示结果
+        function showResults() {
+            // 检查是否所有题目都已作答
+            const unanswered = userAnswers.some(answer => answer === 0);
+            if (unanswered) {
+                alert('请完成所有题目后再查看结果');
+                return;
+            }
+            
+            testPage.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+            
+            // 计算结果
+            calculateResults();
+        }
+
+        // 计算结果
+        function calculateResults() {
+            // 计算维度得分
+            const dimensionScores = {};
+            const dimensionCounts = {};
+            
+            // 初始化
+            Object.keys(dimensions).forEach(dim => {
+                dimensionScores[dim] = 0;
+                dimensionCounts[dim] = 0;
+            });
+            
+            // 计算每个维度的总分
+            testQuestions.forEach((question, index) => {
+                const dimension = question.dimension;
+                dimensionScores[dimension] += userAnswers[index];
+                dimensionCounts[dimension] += 1;
+            });
+            
+            // 计算原始总分
+            const totalScore = Object.values(dimensionScores).reduce((sum, score) => sum + score, 0);
+            
+            // 转换为100分制
+            const convertedTotalScore = Math.round(((totalScore - 30) / (120 - 30)) * 100);
+            
+            // 确定等级
+            let userLevel = levelRanges[0];
+            for (const level of levelRanges) {
+                if (convertedTotalScore >= level.min && convertedTotalScore <= level.max) {
+                    userLevel = level;
+                    break;
+                }
+            }
+            
+            // 计算各维度百分比
+            const dimensionPercentages = {};
+            Object.keys(dimensionScores).forEach(dim => {
+                const percentage = Math.round(((dimensionScores[dim] - 6) / (24 - 6)) * 100);
+                dimensionPercentages[dim] = percentage;
+            });
+            
+            // 保存结果数据供生成图片使用
+            currentUserLevel = userLevel;
+            currentDimensionPercentages = dimensionPercentages;
+            currentDimensionScores = dimensionScores;
+            currentConvertedScore = convertedTotalScore;
+            
+            // 更新UI
+            updateResultUI(totalScore, convertedTotalScore, userLevel, dimensionScores, dimensionPercentages);
+            
+            // 生成柱状图
+            generateBarChart(dimensionPercentages, userLevel);
+            
+            // 生成详细报告
+            generateDetailedReport(totalScore, convertedTotalScore, userLevel, dimensionScores, dimensionPercentages);
+            
+            // 生成个性化建议
+            generatePersonalAdvice(dimensionPercentages, userLevel);
+        }
+
+        // 更新结果UI
+        function updateResultUI(totalScore, convertedScore, userLevel, dimensionScores, dimensionPercentages) {
+            resultEmoji.textContent = userLevel.emoji;
+            resultLevel.textContent = userLevel.level;
+            resultLevel.style.color = userLevel.color;
+            resultScore.textContent = `${convertedScore}/100`;
+        }
+
+        // 生成柱状图
+        function generateBarChart(dimensionPercentages, userLevel) {
+            const ctx = document.getElementById('barChart').getContext('2d');
+            
+            // 如果已有图表，销毁它
+            if (barChart) {
+                barChart.destroy();
+            }
+            
+            const dimensionLabels = Object.keys(dimensionPercentages);
+            const dimensionValues = Object.values(dimensionPercentages);
+            
+            // 确定用户等级对应的颜色
+            let userLevelColor = userLevel.color;
+            
+            // 创建渐变色
+            const gradientColors = dimensionValues.map((value, index) => {
+                if (value >= 70) return '#ff6b9d'; // 高分用主色
+                if (value >= 40) return '#ffa1c3'; // 中等分数用浅色
+                return '#ffd1e0'; // 低分用更浅色
+            });
+            
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dimensionLabels,
+                    datasets: [{
+                        label: '维度得分 (%)',
+                        data: dimensionValues,
+                        backgroundColor: gradientColors,
+                        borderColor: gradientColors.map(color => color.replace('0.8', '1')),
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.raw}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                stepSize: 20,
+                                font: {
+                                    size: 11
+                                },
+                                color: '#666'
+                            },
+                            title: {
+                                display: true,
+                                text: '得分百分比 (%)',
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12
+                                },
+                                color: '#333'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 生成详细报告
+        function generateDetailedReport(totalScore, convertedScore, userLevel, dimensionScores, dimensionPercentages) {
+            // 找出得分最高和最低的维度
+            const sortedDimensions = Object.keys(dimensionPercentages)
+                .sort((a, b) => dimensionPercentages[b] - dimensionPercentages[a]);
+            
+            const highestDim = sortedDimensions[0];
+            const lowestDim = sortedDimensions[sortedDimensions.length - 1];
+            
+            // 生成标签
+            const highScoreLabels = {
+                "自我边界弱化": ["底线模糊者", "妥协型人格"],
+                "恋爱优先级拔高": ["恋爱至上主义者", "爱情中心型"],
+                "情绪依附性": ["情绪晴雨表", "黏人小雷达"],
+                "理想化认知偏差": ["伴侣光环滤镜者", "完美恋人幻想家"],
+                "未来规划依附": ["伴侣导向规划者", "自我目标缺失者"]
+            };
+            
+            const lowScoreLabels = {
+                "自我边界弱化": ["边界感强者", "自我底线清晰者"],
+                "恋爱优先级拔高": ["自我本位者", "生活多元型"],
+                "情绪依附性": ["情绪稳定器", "自我调节强者"],
+                "理想化认知偏差": ["人间清醒鉴定师", "客观评判者"],
+                "未来规划依附": ["独立规划者", "人生主控者"]
+            };
+            
+            // 随机选择标签
+            const getRandomLabel = (labels) => labels[Math.floor(Math.random() * labels.length)];
+            const highLabel1 = getRandomLabel(highScoreLabels[highestDim]);
+            const highLabel2 = getRandomLabel(highScoreLabels[sortedDimensions[1]]);
+            const lowLabel = getRandomLabel(lowScoreLabels[lowestDim]);
+            
+            // 生成画像标题
+            let profileTitle = "";
+            if (userLevel.level === "独立清醒型") {
+                profileTitle = "理性独立型恋人：在爱中保持自我，平衡有度";
+            } else if (userLevel.level === "心动克制型") {
+                profileTitle = "适度投入型恋人：情感付出有节制，保持适度边界";
+            } else if (userLevel.level === "情绪黏附型") {
+                profileTitle = "情感依赖型恋人：情绪易受伴侣影响，需加强自我调节";
+            } else {
+                profileTitle = "全情投入型恋人：为爱全心付出，需警惕自我丢失风险";
+            }
+            
+            // 生成详细报告
+            let reportHTML = `
+                <p><strong>您的恋爱脑画像：</strong>${highLabel1} · ${highLabel2} · ${lowLabel}</p>
+                <p><strong>画像解读：</strong>${profileTitle}</p>
+                <p><strong>总体评估：</strong>您的测试得分为<span class="highlight">${convertedScore}/100</span>，属于<span class="highlight">${userLevel.level}</span>。${getLevelDescription(userLevel.level)}</p>
+                <p><strong>五大维度表现：</strong></p>
+                <ul>
+            `;
+            
+            // 为每个维度添加描述
+            Object.keys(dimensionPercentages).forEach(dim => {
+                const percentage = dimensionPercentages[dim];
+                const score = dimensionScores[dim];
+                let levelDesc = "";
+                
+                if (percentage <= 39) {
+                    levelDesc = getLowScoreDescription(dim);
+                } else if (percentage >= 70) {
+                    levelDesc = getHighScoreDescription(dim);
+                } else {
+                    levelDesc = getMediumScoreDescription(dim);
+                }
+                
+                reportHTML += `<li><strong>${dim} (${score}/${dimensions[dim].max}，${percentage}%)：</strong>${levelDesc}</li>`;
+            });
+            
+            reportHTML += `
+                </ul>
+                <p><strong>代表性表现：</strong>${getRepresentativeAnswers(userAnswers)}</p>
+            `;
+            
+            detailedReport.innerHTML = reportHTML;
+        }
+
+        // 生成个性化建议
+        function generatePersonalAdvice(dimensionPercentages, userLevel) {
+            // 找出得分最高的两个维度（痛点维度）
+            const sortedDimensions = Object.keys(dimensionPercentages)
+                .sort((a, b) => dimensionPercentages[b] - dimensionPercentages[a]);
+            
+            const painPoint1 = sortedDimensions[0];
+            const painPoint2 = sortedDimensions[1];
+            
+            // 建议库
+            const adviceLibrary = {
+                "自我边界弱化": [
+                    "制定「底线清单」：写下3件绝对不能妥协的事（如撒谎、冷暴力、不尊重你的朋友），触碰即止损",
+                    "练习「拒绝话术」：用'我不太喜欢这样，我们换个方式好不好？'替代无底线妥协，明确表达需求",
+                    "保留「个人专属时间」：每周留1天完全属于自己，只做喜欢的事，不陪伴侣，重建自我节奏"
+                ],
+                "恋爱优先级拔高": [
+                    "建立「社交平衡表」：每周至少安排1次朋友/家人聚会，避免恋爱挤占所有社交时间",
+                    "明确「工作/学习底线」：设定'工作时间不聊私人恋爱话题'规则，不因为恋爱耽误核心目标",
+                    "拒绝「无底线牺牲」：面对'请假过纪念日''放弃考证'等要求时，先问自己'这会影响我的长期发展吗？'"
+                ],
+                "情绪依附性": [
+                    "「消息延迟回复训练」：伴侣没回消息时，设定'1小时不看手机'规则，专注做一件小事转移注意力",
+                    "建立「情绪日记」：每天记录1件'不依赖伴侣也很开心'的事，强化自我满足感，减少情绪依附",
+                    "拒绝「夺命连环call」：克制'追问消息'的冲动，记住'爱你的人不会让你长期焦虑等待'"
+                ],
+                "理想化认知偏差": [
+                    "做「客观评判清单」：写下伴侣的3个优点+3个缺点，理性看待感情，去掉'光环滤镜'",
+                    "倾听「第三方建议」：当朋友指出伴侣问题时，先冷静思考'这是真的吗？'，不盲目反驳",
+                    "接受「不完美」：告诉自己'没有完美的伴侣，只有互相包容的感情'，避免因期待过高产生落差"
+                ],
+                "未来规划依附": [
+                    "写「自我成长计划书」：列出3个个人目标（如考证书/学技能/旅行），和恋爱目标并行推进",
+                    "协商「折中方案」：选择工作城市、定居地点时，和伴侣沟通'双方都能接受的方案'，不单方面牺牲",
+                    "思考「最坏结果」：假设'如果分手，我的人生会崩塌吗？'，若答案是'是'，则需立即重建个人规划"
+                ]
+            };
+            
+            // 通用建议
+            const generalAdvice = [
+                "基于自我决定理论，健康的亲密关系应该支持而不是阻碍个人成长和自主性",
+                "根据依附理论，安全型依恋模式有助于建立稳定而健康的恋爱关系",
+                "定期进行自我反思，评估恋爱关系是否在促进而不是限制你的个人发展"
+            ];
+            
+            // 随机选择建议
+            const getRandomAdvice = (advices) => advices[Math.floor(Math.random() * advices.length)];
+            
+            let adviceHTML = `
+                <p><strong>您的核心改善维度：</strong>${painPoint1}、${painPoint2}</p>
+                <p><strong>针对性建议：</strong></p>
+                <ul>
+                    <li><strong>${painPoint1}改善：</strong>${getRandomAdvice(adviceLibrary[painPoint1])}</li>
+                    <li><strong>${painPoint2}改善：</strong>${getRandomAdvice(adviceLibrary[painPoint2])}</li>
+                </ul>
+                <p><strong>心理学依据：</strong></p>
+                <ul>
+            `;
+            
+            // 添加通用建议
+            generalAdvice.forEach(advice => {
+                adviceHTML += `<li>${advice}</li>`;
+            });
+            
+            adviceHTML += `
+                </ul>
+                <p><strong>行动计划：</strong>从今天开始，选择1-2条建议尝试实践，每周回顾进展，逐步调整自己的恋爱模式。</p>
+            `;
+            
+            personalAdvice.innerHTML = adviceHTML;
+        }
+
+        // 辅助函数：获取等级描述
+        function getLevelDescription(level) {
+            const descriptions = {
+                "独立清醒型": "您在恋爱中保持较好的独立性和理性思考，能够平衡恋爱与个人生活，具有健康的边界感。基于自我决定理论，您能够满足自主性、能力感和归属感三大基本心理需求。",
+                "心动克制型": "您对恋爱有适度投入，能够享受恋爱的甜蜜同时保持一定的理性克制。在依附理论中，您可能属于安全型或轻度焦虑型依恋风格，需要在情感投入与自我保护间找到平衡点。",
+                "情绪黏附型": "您在恋爱中情绪投入较深，容易受伴侣情绪影响，可能存在一定程度的情绪依赖。根据认知偏差理论，您可能过度解读伴侣行为，建议加强自我情绪调节能力。",
+                "为爱冲锋型": "您在恋爱中全心投入，将恋爱关系置于极高优先级，可能存在自我边界模糊的风险。基于依附理论，您可能属于焦虑型依恋，需要关注自我价值的独立性。"
+            };
+            return descriptions[level] || "暂无描述";
+        }
+
+        // 辅助函数：获取高分维度描述
+        function getHighScoreDescription(dimension) {
+            const descriptions = {
+                "自我边界弱化": "您在恋爱中容易妥协个人边界，可能过度迁就伴侣需求。心理学研究表明，清晰的个人边界是健康亲密关系的基础。",
+                "恋爱优先级拔高": "您倾向于将恋爱关系置于生活的中心位置。根据自我决定理论，过度聚焦单一关系可能影响个人成长和自主性满足。",
+                "情绪依附性": "您的情绪状态容易受伴侣影响，可能存在情绪依赖。依附理论指出，适度的情绪独立性有助于建立更稳定的关系。",
+                "理想化认知偏差": "您对伴侣和关系可能存在理想化倾向。认知偏差理论提醒，过度理想化可能影响对关系中实际问题的觉察和处理。",
+                "未来规划依附": "您的未来规划高度围绕伴侣展开。发展心理学指出，平衡的个人与共同规划更有利于关系的长期稳定。"
+            };
+            return descriptions[dimension] || "暂无描述";
+        }
+
+        // 辅助函数：获取低分维度描述
+        function getLowScoreDescription(dimension) {
+            const descriptions = {
+                "自我边界弱化": "您在恋爱中保持清晰的个人边界，能够坚持自我原则。心理学研究表明，适当的边界感有助于维持健康的亲密关系。",
+                "恋爱优先级拔高": "您能平衡恋爱与其他生活领域，未过度倾斜。根据自我决定理论，这种平衡有助于满足多元心理需求，促进整体幸福感。",
+                "情绪依附性": "您情绪独立性较强，不易受伴侣情绪过度影响。依附理论指出，适度的情绪独立性是安全型依恋的特征之一。",
+                "理想化认知偏差": "您对伴侣和关系的认知较为客观理性。认知偏差理论认为，现实的认知有助于更有效地处理关系中的实际问题。",
+                "未来规划依附": "您的未来规划保持较好的独立性，未过度依附伴侣。发展心理学研究表明，独立的个人发展计划有助于建立更平等的关系。"
+            };
+            return descriptions[dimension] || "暂无描述";
+        }
+
+        // 辅助函数：获取中等分数维度描述
+        function getMediumScoreDescription(dimension) {
+            const descriptions = {
+                "自我边界弱化": "您在恋爱中的边界感较为灵活，能根据情况适当调整。心理学研究表明，适度的边界弹性有助于关系的和谐发展。",
+                "恋爱优先级拔高": "您在恋爱与其他生活领域间保持较好的平衡。根据自我决定理论，这种平衡有助于全面满足心理需求。",
+                "情绪依附性": "您的情绪与伴侣有一定连接，但保持适度独立性。依附理论指出，这种模式可能属于安全型依恋风格。",
+                "理想化认知偏差": "您对伴侣有一定美化倾向，但保持基本理性。认知偏差理论认为，适度的积极认知有助于关系满意度。",
+                "未来规划依附": "您的未来规划兼顾个人与伴侣需求。发展心理学研究表明，这种平衡模式有利于关系的长期稳定。"
+            };
+            return descriptions[dimension] || "暂无描述";
+        }
+
+        // 辅助函数：获取代表性答案
+        function getRepresentativeAnswers(answers) {
+            // 找出得分最高和最低的题目
+            let maxScoreIndex = 0;
+            let minScoreIndex = 0;
+            
+            for (let i = 1; i < answers.length; i++) {
+                if (answers[i] > answers[maxScoreIndex]) {
+                    maxScoreIndex = i;
+                }
+                if (answers[i] < answers[minScoreIndex]) {
+                    minScoreIndex = i;
+                }
+            }
+            
+            const maxQuestion = testQuestions[maxScoreIndex];
+            const minQuestion = testQuestions[minScoreIndex];
+            
+            const maxAnswerText = answerOptions.find(opt => opt.value === answers[maxScoreIndex]).text;
+            const minAnswerText = answerOptions.find(opt => opt.value === answers[minScoreIndex]).text;
+            
+            return `在"${maxQuestion.text}"中，您选择了"${maxAnswerText}"，表明您在这方面表现较为明显；而在"${minQuestion.text}"中，您选择了"${minAnswerText}"，显示您在这方面保持较好平衡。`;
+        }
+
+        // 保存结果为图片
+        saveResultBtn.addEventListener('click', async function() {
+            // 显示加载遮罩
+            loadingOverlay.classList.add('active');
+            
+            // 显示保存提示
+            const originalText = saveResultBtn.innerHTML;
+            saveResultBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 生成中...';
+            saveResultBtn.disabled = true;
+            
+            try {
+                // 动态构建图片内容
+                await generateImageContent();
+                
+                // 等待内容渲染
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                // 使用html2canvas生成图片
+                const canvas = await html2canvas(imageGenerator, {
+                    backgroundColor: '#ffffff',
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    width: 800,
+                    height: imageGenerator.scrollHeight,
+                    windowWidth: 800,
+                    windowHeight: imageGenerator.scrollHeight
+                });
+                
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `恋爱脑测试结果_${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // 恢复按钮状态
+                saveResultBtn.innerHTML = originalText;
+                saveResultBtn.disabled = false;
+                
+                // 隐藏加载遮罩
+                loadingOverlay.classList.remove('active');
+                
+                // 显示保存成功提示
+                saveResultBtn.innerHTML = '<i class="fas fa-check"></i> 保存成功';
+                saveResultBtn.classList.add('pulse');
+                
+                setTimeout(() => {
+                    saveResultBtn.innerHTML = originalText;
+                    saveResultBtn.classList.remove('pulse');
+                }, 2000);
+            } catch (error) {
+                console.error('保存失败:', error);
+                saveResultBtn.innerHTML = originalText;
+                saveResultBtn.disabled = false;
+                loadingOverlay.classList.remove('active');
+                alert('保存失败，请重试');
+            }
+        });
+
+        // 生成图片内容
+        async function generateImageContent() {
+            if (!currentUserLevel || !currentDimensionPercentages) {
+                throw new Error('测试结果数据不完整');
+            }
+            
+            // 找出得分最高和最低的维度
+            const sortedDimensions = Object.keys(currentDimensionPercentages)
+                .sort((a, b) => currentDimensionPercentages[b] - currentDimensionPercentages[a]);
+            
+            const highestDim = sortedDimensions[0];
+            const lowestDim = sortedDimensions[sortedDimensions.length - 1];
+            
+            // 生成标签
+            const highScoreLabels = {
+                "自我边界弱化": ["底线模糊者", "妥协型人格"],
+                "恋爱优先级拔高": ["恋爱至上主义者", "爱情中心型"],
+                "情绪依附性": ["情绪晴雨表", "黏人小雷达"],
+                "理想化认知偏差": ["伴侣光环滤镜者", "完美恋人幻想家"],
+                "未来规划依附": ["伴侣导向规划者", "自我目标缺失者"]
+            };
+            
+            const lowScoreLabels = {
+                "自我边界弱化": ["边界感强者", "自我底线清晰者"],
+                "恋爱优先级拔高": ["自我本位者", "生活多元型"],
+                "情绪依附性": ["情绪稳定器", "自我调节强者"],
+                "理想化认知偏差": ["人间清醒鉴定师", "客观评判者"],
+                "未来规划依附": ["独立规划者", "人生主控者"]
+            };
+            
+            // 随机选择标签
+            const getRandomLabel = (labels) => labels[Math.floor(Math.random() * labels.length)];
+            const highLabel1 = getRandomLabel(highScoreLabels[highestDim]);
+            const highLabel2 = getRandomLabel(highScoreLabels[sortedDimensions[1]]);
+            const lowLabel = getRandomLabel(lowScoreLabels[lowestDim]);
+            
+            // 生成画像标题
+            let profileTitle = "";
+            if (currentUserLevel.level === "独立清醒型") {
+                profileTitle = "理性独立型恋人：在爱中保持自我，平衡有度";
+            } else if (currentUserLevel.level === "心动克制型") {
+                profileTitle = "适度投入型恋人：情感付出有节制，保持适度边界";
+            } else if (currentUserLevel.level === "情绪黏附型") {
+                profileTitle = "情感依赖型恋人：情绪易受伴侣影响，需加强自我调节";
+            } else {
+                profileTitle = "全情投入型恋人：为爱全心付出，需警惕自我丢失风险";
+            }
+            
+            // 生成维度描述HTML
+            let dimensionsHTML = '';
+            Object.keys(currentDimensionPercentages).forEach(dim => {
+                const percentage = currentDimensionPercentages[dim];
+                const score = currentDimensionScores[dim];
+                let levelDesc = "";
+                
+                if (percentage <= 39) {
+                    levelDesc = getLowScoreDescription(dim);
+                } else if (percentage >= 70) {
+                    levelDesc = getHighScoreDescription(dim);
+                } else {
+                    levelDesc = getMediumScoreDescription(dim);
+                }
+                
+                dimensionsHTML += `<li><strong>${dim} (${score}/${dimensions[dim].max}，${percentage}%)：</strong>${levelDesc}</li>`;
+            });
+            
+            // 生成代表性答案
+            const representativeAnswers = getRepresentativeAnswers(userAnswers);
+            
+            // 找出得分最高的两个维度（痛点维度）
+            const painPoint1 = sortedDimensions[0];
+            const painPoint2 = sortedDimensions[1];
+            
+            // 建议库
+            const adviceLibrary = {
+                "自我边界弱化": [
+                    "制定「底线清单」：写下3件绝对不能妥协的事（如撒谎、冷暴力、不尊重你的朋友），触碰即止损",
+                    "练习「拒绝话术」：用'我不太喜欢这样，我们换个方式好不好？'替代无底线妥协，明确表达需求",
+                    "保留「个人专属时间」：每周留1天完全属于自己，只做喜欢的事，不陪伴侣，重建自我节奏"
+                ],
+                "恋爱优先级拔高": [
+                    "建立「社交平衡表」：每周至少安排1次朋友/家人聚会，避免恋爱挤占所有社交时间",
+                    "明确「工作/学习底线」：设定'工作时间不聊私人恋爱话题'规则，不因为恋爱耽误核心目标",
+                    "拒绝「无底线牺牲」：面对'请假过纪念日''放弃考证'等要求时，先问自己'这会影响我的长期发展吗？'"
+                ],
+                "情绪依附性": [
+                    "「消息延迟回复训练」：伴侣没回消息时，设定'1小时不看手机'规则，专注做一件小事转移注意力",
+                    "建立「情绪日记」：每天记录1件'不依赖伴侣也很开心'的事，强化自我满足感，减少情绪依附",
+                    "拒绝「夺命连环call」：克制'追问消息'的冲动，记住'爱你的人不会让你长期焦虑等待'"
+                ],
+                "理想化认知偏差": [
+                    "做「客观评判清单」：写下伴侣的3个优点+3个缺点，理性看待感情，去掉'光环滤镜'",
+                    "倾听「第三方建议」：当朋友指出伴侣问题时，先冷静思考'这是真的吗？'，不盲目反驳",
+                    "接受「不完美」：告诉自己'没有完美的伴侣，只有互相包容的感情'，避免因期待过高产生落差"
+                ],
+                "未来规划依附": [
+                    "写「自我成长计划书」：列出3个个人目标（如考证书/学技能/旅行），和恋爱目标并行推进",
+                    "协商「折中方案」：选择工作城市、定居地点时，和伴侣沟通'双方都能接受的方案'，不单方面牺牲",
+                    "思考「最坏结果」：假设'如果分手，我的人生会崩塌吗？'，若答案是'是'，则需立即重建个人规划"
+                ]
+            };
+            
+            // 随机选择建议
+            const getRandomAdvice = (advices) => advices[Math.floor(Math.random() * advices.length)];
+            
+            // 构建图片HTML
+            const imageHTML = `
+                <div class="image-header">
+                    <div class="image-logo">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="image-title">恋爱脑测试结果报告</div>
+                    <div class="image-subtitle">基于心理学理论的专业测评工具</div>
+                    <div class="image-date">测试时间：${new Date().toLocaleDateString('zh-CN')}</div>
+                </div>
+                
+                <div class="image-result-section">
+                    <div class="image-result-header">
+                        <div class="image-result-emoji">${currentUserLevel.emoji}</div>
+                        <div class="image-result-title">您的测试结果</div>
+                        <div class="image-result-level">${currentUserLevel.level}</div>
+                        <div class="image-result-score">测试得分：${currentConvertedScore}/100</div>
+                    </div>
+                </div>
+                
+                <div class="image-section">
+                    <div class="image-section-title">
+                        <i class="fas fa-chart-bar"></i> 五大维度表现
+                    </div>
+                    <div class="image-content">
+                        <canvas id="imageBarChart" width="700" height="250"></canvas>
+                    </div>
+                </div>
+                
+                <div class="image-section">
+                    <div class="image-section-title">
+                        <i class="fas fa-clipboard-list"></i> 详细报告
+                    </div>
+                    <div class="image-content">
+                        <p><strong>您的恋爱脑画像：</strong>${highLabel1} · ${highLabel2} · ${lowLabel}</p>
+                        <p><strong>画像解读：</strong>${profileTitle}</p>
+                        <p><strong>总体评估：</strong>您的测试得分为<span class="image-highlight">${currentConvertedScore}/100</span>，属于<span class="image-highlight">${currentUserLevel.level}</span>。${getLevelDescription(currentUserLevel.level)}</p>
+                        <p><strong>五大维度表现：</strong></p>
+                        <ul>
+                            ${dimensionsHTML}
+                        </ul>
+                        <p><strong>代表性表现：</strong>${representativeAnswers}</p>
+                    </div>
+                </div>
+                
+                <div class="image-section">
+                    <div class="image-section-title">
+                        <i class="fas fa-lightbulb"></i> 个性化建议
+                    </div>
+                    <div class="image-content">
+                        <p><strong>您的核心改善维度：</strong>${painPoint1}、${painPoint2}</p>
+                        <p><strong>针对性建议：</strong></p>
+                        <ul>
+                            <li><strong>${painPoint1}改善：</strong>${getRandomAdvice(adviceLibrary[painPoint1])}</li>
+                            <li><strong>${painPoint2}改善：</strong>${getRandomAdvice(adviceLibrary[painPoint2])}</li>
+                        </ul>
+                        <p><strong>心理学依据：</strong></p>
+                        <ul>
+                            <li>基于自我决定理论，健康的亲密关系应该支持而不是阻碍个人成长和自主性</li>
+                            <li>根据依附理论，安全型依恋模式有助于建立稳定而健康的恋爱关系</li>
+                            <li>定期进行自我反思，评估恋爱关系是否在促进而不是限制你的个人发展</li>
+                        </ul>
+                        <p><strong>行动计划：</strong>从今天开始，选择1-2条建议尝试实践，每周回顾进展，逐步调整自己的恋爱模式。</p>
+                    </div>
+                </div>
+                
+                <div class="image-footer">
+                    <div>本测试为趣味心理测评工具，仅供个人成长参考</div>
+                    <div>若出现严重情绪问题，建议寻求专业心理帮助</div>
+                    <div class="image-qrcode">
+                        <div>扫码获取更多<br>心理测试工具</div>
+                    </div>
+                    <div>© 2023 恋爱脑测试工具 保留所有权利</div>
+                </div>
+            `;
+            
+            // 设置图片容器内容
+            imageGenerator.innerHTML = imageHTML;
+            
+            // 生成图片中的柱状图
+            await generateImageBarChart();
+        }
+
+        // 生成图片中的柱状图
+        async function generateImageBarChart() {
+            const ctx = document.getElementById('imageBarChart').getContext('2d');
+            
+            const dimensionLabels = Object.keys(currentDimensionPercentages);
+            const dimensionValues = Object.values(currentDimensionPercentages);
+            
+            // 创建渐变色
+            const gradientColors = dimensionValues.map((value, index) => {
+                if (value >= 70) return '#ff6b9d'; // 高分用主色
+                if (value >= 40) return '#ffa1c3'; // 中等分数用浅色
+                return '#ffd1e0'; // 低分用更浅色
+            });
+            
+            // 创建图表
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dimensionLabels,
+                    datasets: [{
+                        label: '维度得分 (%)',
+                        data: dimensionValues,
+                        backgroundColor: gradientColors,
+                        borderColor: gradientColors.map(color => color.replace('0.8', '1')),
+                        borderWidth: 1,
+                        borderRadius: 6,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: false,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            ticks: {
+                                stepSize: 20,
+                                font: {
+                                    size: 12
+                                },
+                                color: '#666'
+                            },
+                            title: {
+                                display: true,
+                                text: '得分百分比 (%)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 13
+                                },
+                                color: '#333'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 等待图表渲染
+            await new Promise(resolve => setTimeout(resolve, 300));
+        }
+
+        // 更多测试
+        moreTestsBtn.addEventListener('click', function() {
+            window.open('https://xhslink.com/m/genPHyd6j0', '_blank');
+        });
+
+        // 重新测试
+        retestBtn.addEventListener('click', function() {
+            // 重置测试状态
+            currentQuestion = 0;
+            userAnswers = new Array(testQuestions.length).fill(0);
+            
+            // 销毁图表
+            if (barChart) {
+                barChart.destroy();
+                barChart = null;
+            }
+            
+            // 重置结果数据
+            currentUserLevel = null;
+            currentDimensionPercentages = null;
+            currentDimensionScores = null;
+            currentConvertedScore = null;
+            
+            // 回到首页
+            resultPage.classList.add('hidden');
+            homePage.classList.remove('hidden');
+        });
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            // 添加一些初始动画
+            document.querySelectorAll('.feature').forEach((feature, index) => {
+                feature.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
